@@ -152,7 +152,7 @@
   /* ---------------- 24 hours in a Halo home ---------------- */
   (function daySim() {
     const STEP = 1 / 60;                 // one minute, in hours
-    const BATT_KWH = 16.4, BATT_KW = 5, SOC_MIN = 0.1, SOC_MAX = 1;
+    const BATT_KWH = 2 * 9.04, BATT_KW = 5, SOC_MIN = 0.1, SOC_MAX = 1;
     const EV_KWH = 60, EV_MIN_KW = 1.4, EV_MAX_KW = 7;
     const SEASONS = {
       summer: { rise: 4.75, set: 21.3, peak: 4.3, load: 1, offpeakGridCharge: false, evHome: [10, 16.5] },
@@ -420,11 +420,11 @@
 
   /* ---------------- battery stacker ---------------- */
   (function stacker() {
-    const MOD = 8.2, MIN = 1, MAX = 6;
+    const MOD = 10.0, USABLE = 9.04, MIN = 1, MAX = 6;
     const TYPICAL_DAY_KWH = 2700 / 365, MILES_PER_KWH = 3.3;
     let count = 2;
     const mods = $("#stackMods"), minus = $("#stackMinus"), plus = $("#stackPlus");
-    const kwh = $("#stackKwh"), cnt = $("#stackCount"), days = $("#stackDays"), miles = $("#stackMiles");
+    const kwh = $("#stackKwh"), usable = $("#stackUsable"), cnt = $("#stackCount"), days = $("#stackDays"), miles = $("#stackMiles");
     const addMod = (animate = true) => {
       const m = document.createElement("div");
       m.className = "stack-mod";
@@ -432,8 +432,9 @@
       mods.appendChild(m);
     };
     const update = () => {
-      const total = count * MOD;
-      kwh.textContent = total.toFixed(1);
+      kwh.textContent = (count * MOD).toFixed(1);
+      const total = count * USABLE;
+      usable.textContent = total.toFixed(1);
       cnt.textContent = count;
       const d = total / TYPICAL_DAY_KWH;
       days.textContent = `${d.toFixed(1)} days`;

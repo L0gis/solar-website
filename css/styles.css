@@ -312,7 +312,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .v-stack span:nth-child(2)::after { animation-delay: .4s; } .v-stack span:nth-child(3)::after { animation-delay: .8s; }
 @keyframes led { 50% { opacity: .35; } }
 @keyframes fill { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
-.card-stor h3, .card-stor .card-kicker, .card-stack h3, .card-stack .card-kicker, .card-stack p { padding-right: 88px; }
+.card-stor .specs, .card-stor h3, .card-stor .card-kicker, .card-stack h3, .card-stack .card-kicker, .card-stack p { padding-right: 88px; }
 
 .v-pulse { position: absolute; right: 30px; top: 30px; width: 56px; height: 56px; }
 .v-pulse span, .v-pulse::before, .v-pulse::after { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lime); }
@@ -364,7 +364,8 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .cmp-handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; pointer-events: none; box-shadow: 0 0 20px rgba(255, 255, 255, .6); }
 .cmp-handle span { position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: #fff; box-shadow: 0 6px 20px rgba(0, 0, 0, .4); }
 .cmp-handle span::before { content: "‹ ›"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--ink); font: 700 1.1rem var(--font-display); letter-spacing: .1em; }
-.cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+/* full-size so the whole panel is draggable (beats the generic range height above) */
+.compare .cmp-range { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; z-index: 2; }
 .cmp-range:focus-visible + .cmp-handle, .compare:focus-within .cmp-handle span { outline: 3px solid var(--lime-2); outline-offset: 3px; }
 
 /* ---------- stacker ---------- */
