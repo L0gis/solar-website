@@ -620,3 +620,6 @@ legend { font: 600 1.5rem var(--font-display); letter-spacing: -.01em; margin-bo
 .day-summary h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--lime-2); margin: 0 0 .4em; }
 .day-summary p { color: var(--on-dark-2); font-size: .95rem; margin: 0; }
 @media (max-width: 900px) { .day-summary-grid { grid-template-columns: 1fr; gap: 20px; } }
+
+.hours { margin: 0; }
+.contact-list .hours { color: #fff; font-weight: 600; }

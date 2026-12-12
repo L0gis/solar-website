@@ -1,6 +1,6 @@
 # Halo Renewables
 
-> Halo Renewables Ltd is a family-run installer of solar panels, home battery storage and EV chargers, based in Yaxley, Peterborough, UK, and covering East England. Systems are built around Sigenergy's SigenStor all-in-one platform and AIKO all-back-contact (ABC) solar panels.
+> Halo Renewables Ltd is a family-run, MCS registered installer of solar panels, home battery storage and EV chargers, based in Yaxley, Peterborough, UK, and covering East England. Systems are built around Sigenergy's SigenStor all-in-one platform and AIKO all-back-contact (ABC) solar panels.
 
 ## Company
 
@@ -8,8 +8,10 @@
 - Address: Eagle Business Park, 8 Ravenscourt, Harrier Way, Yaxley, Peterborough PE7 3AT, United Kingdom
 - Phone: 01733 898330 (main), 07889 244099 (mobile)
 - Email: hello@halorenewables.co.uk
+- Opening hours: Monday to Friday, 9am to 4pm (UK time); closed weekends
 - Areas covered: Peterborough, Cambridgeshire, Lincolnshire, Northamptonshire, Rutland, Norfolk, Suffolk and the wider East of England
-- Accreditations shown on the website: MCS Certified, HIES Accredited Member, Trading Standards Approved Code, NAPIT
+- MCS registered installer
+- Other accreditations shown on the website: HIES Accredited Member, Trading Standards Approved Code, NAPIT
 - Reviews: https://uk.trustpilot.com/review/halo-renewables.co.uk
 
 ## Products and services

@@ -32,7 +32,7 @@ Then open http://localhost:8000.
 - **Quote form isn't connected.** `js/main.js` has a `TODO` where the submission should go (email, CRM or form service). For now it validates the form and shows a notice saying nothing was sent.
 - **Remove `noindex`.** Take out the `robots` meta tag in `index.html` and the `X-Robots-Tag` header in `netlify.toml`.
 - **Check the domain.** `canonical`, Open Graph tags, the JSON-LD, `robots.txt`, `sitemap.xml` and `llms.txt` all assume the site goes live at `https://halo-renewables.co.uk/`. Update them if not.
-- **Add opening hours and map coordinates** to the JSON-LD once Halo confirms them.
+- **Add map coordinates** to the JSON-LD once Halo confirms them. Opening hours (Mon–Fri 9am–4pm) are in.
 - **Register the site** with Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml`.
 - **Keep `llms.txt` and the JSON-LD in step** with the page when products, specs or contact details change.
 - **Check the content with Halo.** Look at accreditations, warranty wording, phone numbers, areas covered and product specs. Several of these came from the current site, which isn't always consistent.
