@@ -1,0 +1,36 @@
+# Halo Renewables
+
+> Halo Renewables Ltd is a family-run installer of solar panels, home battery storage and EV chargers, based in Yaxley, Peterborough, UK, and covering East England. Systems are built around Sigenergy's SigenStor all-in-one platform and AIKO all-back-contact (ABC) solar panels.
+
+## Company
+
+- Name: Halo Renewables Ltd
+- Address: Eagle Business Park, 8 Ravenscourt, Harrier Way, Yaxley, Peterborough PE7 3AT, United Kingdom
+- Phone: 01733 898330 (main), 07889 244099 (mobile)
+- Email: hello@halorenewables.co.uk
+- Areas covered: Peterborough, Cambridgeshire, Lincolnshire, Northamptonshire, Rutland, Norfolk, Suffolk and the wider East of England
+- Accreditations shown on the website: MCS Certified, HIES Accredited Member, Trading Standards Approved Code, NAPIT
+- Reviews: https://uk.trustpilot.com/review/halo-renewables.co.uk
+
+## Products and services
+
+- Solar panel installation: AIKO N-type all-back-contact (ABC) panels, with all busbars behind the cell for more exposed cell area and an all-black finish.
+- SigenStor: Sigenergy's 5-in-one home energy system (solar inverter, battery, EV DC charging, battery PCS and energy management), single- or three-phase, 5 to 50 kW.
+- Sigen Battery 10.0: stackable LFP battery modules, 9.04 kWh total and 8.76 kWh usable each at 100% depth of discharge, 314 Ah cells rated for 10,000 cycles, 5-layer battery protection, IP66. Up to six modules per stack (52.6 kWh usable). Source: Sigenergy "Sigen Battery 6.0 / 10.0" datasheet.
+- Sigenergy Gateway: switches the home to battery in a power cut with 0 ms load-side disruption.
+- EV charging: Sigenergy AC charger (7, 11 or 22 kW, with solar-surplus charging, load balancing and battery boost) and the Sigen EV DC charging module (25 kW bidirectional, ready for vehicle-to-home and vehicle-to-grid).
+- Platinum Packages: integrated Sigenergy solar, battery and EV charging systems with up to 15 years' warranty coverage.
+
+## How a quote works
+
+1. Consultation: Halo learns about the home, energy use, goals and budget.
+2. Design: the system is sized for the roof and household, with an MCS-compliant generation and savings estimate in the written quotation.
+3. Installation: by Halo's own team.
+4. Support: app set-up, follow-up after switch-on and ongoing aftercare.
+
+Halo does not publish payback figures on its website. Savings and payback estimates are provided in each written quotation.
+
+## Pages
+
+- [Home page](https://halo-renewables.co.uk/): overview, interactive 24-hour energy demo, products, Platinum Packages, process, reviews, area covered and quote form
+- [Get a quote](https://halo-renewables.co.uk/#quote)

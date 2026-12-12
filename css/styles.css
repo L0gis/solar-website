@@ -434,7 +434,9 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .reviews { padding: clamp(80px, 10vw, 140px) 0; background: var(--ink); color: var(--on-dark); overflow: hidden; }
 .reviews .section-head p:not(.eyebrow) { color: var(--on-dark-2); }
 .marquee { overflow: hidden; padding: 10px 0; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee-track { display: flex; gap: 18px; width: max-content; animation: marquee var(--dur, 80s) linear infinite; }
+.marquee-track { display: flex; gap: 18px; width: max-content; }
+.js .marquee-track { animation: marquee var(--dur, 80s) linear infinite; }
+html:not(.js) .marquee { overflow-x: auto; }
 .marquee[data-dir="right"] .marquee-track { animation-direction: reverse; }
 .marquee:hover .marquee-track, .reviews.is-paused .marquee-track { animation-play-state: paused; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -610,3 +612,11 @@ legend { font: 600 1.5rem var(--font-display); letter-spacing: -.01em; margin-bo
 .day-totals span { font-size: 1.7rem !important; }
 .day-totals > div:nth-child(2) span { color: var(--grid); }
 .day-totals > div:nth-child(3) span { color: var(--sun-2); }
+
+/* written summary of the day demo (readable by people and crawlers) */
+.day-summary { margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--line-dark); }
+.day-summary h3 { font-size: 1.25rem; margin-bottom: 18px; }
+.day-summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+.day-summary h4 { font-family: var(--font-display); font-size: 1rem; font-weight: 600; color: var(--lime-2); margin: 0 0 .4em; }
+.day-summary p { color: var(--on-dark-2); font-size: .95rem; margin: 0; }
+@media (max-width: 900px) { .day-summary-grid { grid-template-columns: 1fr; gap: 20px; } }

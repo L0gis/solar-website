@@ -139,6 +139,7 @@
       const end = +el.dataset.count;
       const dp = +(el.dataset.decimals || 0);
       if (reduceMotion || end === 0) { el.textContent = end.toFixed(dp); return; }
+      el.textContent = (0).toFixed(dp);
       const t0 = performance.now(), dur = 1600;
       const step = (t) => {
         const p = clamp((t - t0) / dur, 0, 1);
@@ -507,29 +508,18 @@
 
   /* ---------------- reviews ---------------- */
   (function reviews() {
-    const list = window.HALO_REVIEWS || [];
-    const half = Math.ceil(list.length / 2);
-    const initials = (n) => n.split(/\s+/).map((p) => p[0]).slice(0, 2).join("").toUpperCase();
-    const card = (r, dup) => {
-      const f = document.createElement("figure");
-      f.className = "review" + (dup ? " is-dup" : "");
-      if (dup) f.setAttribute("aria-hidden", "true");
-      const q = document.createElement("blockquote");
-      q.textContent = r.text;
-      const c = document.createElement("figcaption");
-      const a = document.createElement("span");
-      a.className = "avatar"; a.setAttribute("aria-hidden", "true"); a.textContent = initials(r.name);
-      c.append(a, document.createTextNode(r.name));
-      f.append(q, c);
-      return f;
-    };
-    const fill = (el, items, dur) => {
-      items.forEach((r) => el.appendChild(card(r, false)));
-      items.forEach((r) => el.appendChild(card(r, true)));   // duplicate set for a seamless loop
-      el.style.setProperty("--dur", dur + "s");
-    };
-    fill($("#reviewsA"), list.slice(0, half), half * 16);
-    fill($("#reviewsB"), list.slice(half), (list.length - half) * 18);
+    // Reviews are written into the HTML so crawlers can read them.
+    // Here we only add a hidden duplicate of each row for a seamless scrolling loop.
+    $$(".marquee-track").forEach((track, k) => {
+      const cards = $$(".review", track);
+      cards.forEach((c) => {
+        const dup = c.cloneNode(true);
+        dup.classList.add("is-dup");
+        dup.setAttribute("aria-hidden", "true");
+        track.appendChild(dup);
+      });
+      track.style.setProperty("--dur", cards.length * (k ? 18 : 16) + "s");
+    });
 
     const section = $("#reviews"), btn = $("#marqueePause");
     if (reduceMotion) { btn.hidden = true; return; }
