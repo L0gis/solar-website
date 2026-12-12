@@ -137,11 +137,12 @@
       if (!en.isIntersecting) return;
       const el = en.target; countObs.unobserve(el);
       const end = +el.dataset.count;
-      if (reduceMotion || end === 0) { el.textContent = end; return; }
+      const dp = +(el.dataset.decimals || 0);
+      if (reduceMotion || end === 0) { el.textContent = end.toFixed(dp); return; }
       const t0 = performance.now(), dur = 1600;
       const step = (t) => {
         const p = clamp((t - t0) / dur, 0, 1);
-        el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+        el.textContent = (end * (1 - Math.pow(1 - p, 3))).toFixed(dp);
         if (p < 1) requestAnimationFrame(step);
       };
       requestAnimationFrame(step);
@@ -152,7 +153,7 @@
   /* ---------------- 24 hours in a Halo home ---------------- */
   (function daySim() {
     const STEP = 1 / 60;                 // one minute, in hours
-    const BATT_KWH = 2 * 9.04, BATT_KW = 5, SOC_MIN = 0.1, SOC_MAX = 1;
+    const BATT_KWH = 2 * 8.76, BATT_KW = 5, SOC_MIN = 0.1, SOC_MAX = 1;
     const EV_KWH = 60, EV_MIN_KW = 1.4, EV_MAX_KW = 7;
     const SEASONS = {
       summer: { rise: 4.75, set: 21.3, peak: 4.3, load: 1, offpeakGridCharge: false, evHome: [10, 16.5] },
@@ -420,7 +421,8 @@
 
   /* ---------------- battery stacker ---------------- */
   (function stacker() {
-    const MOD = 10.0, USABLE = 9.04, MIN = 1, MAX = 6;
+    // SigenStor BAT 10.0, per Sigenergy datasheet: 9.04 kWh total, 8.76 kWh usable
+    const MOD = 9.04, USABLE = 8.76, MIN = 1, MAX = 6;
     const TYPICAL_DAY_KWH = 2700 / 365, MILES_PER_KWH = 3.3;
     let count = 2;
     const mods = $("#stackMods"), minus = $("#stackMinus"), plus = $("#stackPlus");

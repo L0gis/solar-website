@@ -312,7 +312,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius
 .v-stack span:nth-child(2)::after { animation-delay: .4s; } .v-stack span:nth-child(3)::after { animation-delay: .8s; }
 @keyframes led { 50% { opacity: .35; } }
 @keyframes fill { 0% { transform: scaleX(0); } 60%, 100% { transform: scaleX(1); } }
-.card-stor .specs, .card-stor h3, .card-stor .card-kicker, .card-stack h3, .card-stack .card-kicker, .card-stack p { padding-right: 88px; }
+.card-stor .specs, .card-stor h3, .card-stor .card-kicker, .card-stack h3, .card-stack .card-kicker, .card-stack p, .card-stack .specs { padding-right: 88px; }
 
 .v-pulse { position: absolute; right: 30px; top: 30px; width: 56px; height: 56px; }
 .v-pulse span, .v-pulse::before, .v-pulse::after { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lime); }

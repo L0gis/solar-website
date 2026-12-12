@@ -20,7 +20,7 @@ Then open http://localhost:8000.
 | 24 hours in a Halo home | Interactive day simulation: drag the clock or press play, switch between summer and winter, and watch energy flow between panels, SigenStor, home, EV and grid |
 | The system | Cards for AIKO ABC panels, SigenStor, SigenStor BAT 10.0 batteries, Gateway, Sigen AC/DC chargers and the mySigen app |
 | Why AIKO | Before/after slider comparing a conventional panel face with an all-back-contact one |
-| Battery stacker | Add or remove SigenStor BAT 10.0 modules (10.0 kWh, 9.04 kWh usable) and see the capacity in everyday terms |
+| Battery stacker | Add or remove SigenStor BAT 10.0 modules (9.04 kWh total, 8.76 kWh usable each, per Sigenergy’s datasheet) and see the capacity in everyday terms |
 | Platinum Packages | Up to 15 years' warranty messaging |
 | Process | Four steps, with a progress line drawn on scroll |
 | Reviews | Two scrolling rows of testimonials and a link to Trustpilot |
