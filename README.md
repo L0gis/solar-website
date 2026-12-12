@@ -32,6 +32,7 @@ Then open http://localhost:8000.
 - **Quote form isn't connected.** `js/main.js` has a `TODO` where the submission should go (email, CRM or form service). For now it validates the form and shows a notice saying nothing was sent.
 - **Remove `noindex`.** Take out the `robots` meta tag in `index.html` and the `X-Robots-Tag` header in `netlify.toml`.
 - **Check the domain.** `canonical`, Open Graph tags, the JSON-LD, `robots.txt`, `sitemap.xml` and `llms.txt` all assume the site goes live at `https://halo-renewables.co.uk/`. Update them if not.
+- **Business details on MCS differ from the website.** The site uses the details from Halo's current website (8 Ravenscourt, Harrier Way, Yaxley PE7 3AT; 01733 898330; hello@halorenewables.co.uk). The MCS directory entry (NAP-63928) lists 8 + 9 Ravens Court, PE7 3WL, 01733 301247 and a Gmail address. Halo can update MCS through NAPIT so the two match, and should keep Google Business Profile and Trustpilot consistent too.
 - **Add map coordinates** to the JSON-LD once Halo confirms them. Opening hours (Mon–Fri 9am–4pm) are in.
 - **Register the site** with Google Search Console and Bing Webmaster Tools, and submit `sitemap.xml`.
 - **Keep `llms.txt` and the JSON-LD in step** with the page when products, specs or contact details change.
