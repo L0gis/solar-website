@@ -220,6 +220,7 @@ address { font-style: normal; }
 .flow-home { stroke: var(--lime-2); }
 .flow-ev { stroke: var(--ev); }
 .flow-grid { stroke: var(--grid); }
+.flow-grid.is-export { stroke: var(--sun-2); }
 .scene-time { position: absolute; left: 18px; top: 16px; display: flex; gap: 10px; align-items: baseline; font-family: var(--font-display); color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, .4); pointer-events: none; }
 #sceneClock { font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 600; font-variant-numeric: tabular-nums; }
 #sceneSeason { font-size: .85rem; opacity: .8; text-transform: uppercase; letter-spacing: .12em; }
@@ -605,5 +606,7 @@ legend { font: 600 1.5rem var(--font-display); letter-spacing: -.01em; margin-bo
   .marquee .review.is-dup { display: none; }
 }
 
-.day-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.day-totals > div:last-child span { color: var(--grid); }
+.day-totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.day-totals span { font-size: 1.7rem !important; }
+.day-totals > div:nth-child(2) span { color: var(--grid); }
+.day-totals > div:nth-child(3) span { color: var(--sun-2); }

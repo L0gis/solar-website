@@ -156,18 +156,22 @@
     const BATT_KWH = 2 * 8.76, BATT_KW = 5, SOC_MIN = 0.1, SOC_MAX = 1;
     const EV_KWH = 60, EV_MIN_KW = 1.4, EV_MAX_KW = 7;
     const SEASONS = {
-      summer: { rise: 4.75, set: 21.3, peak: 4.3, load: 1, offpeakGridCharge: false, evHome: [10, 16.5] },
-      winter: { rise: 8.0, set: 16.1, peak: 1.6, load: 1.3, offpeakGridCharge: true, evHome: null },
+      // offpeakGridCharge: top the battery up on the cheap overnight rate
+      // peakExport: sell stored energy at the evening peak, keeping `reserve` for the night
+      summer: { rise: 4.75, set: 21.3, peak: 4.3, load: 1, offpeakGridCharge: false, evHome: [10, 16.5],
+                peakExport: { from: 16, to: 19, kw: 3, reserve: 0.6 } },
+      winter: { rise: 8.0, set: 16.1, peak: 1.6, load: 1.3, offpeakGridCharge: true, evHome: null, peakExport: null },
     };
+    const EV_OFFPEAK_TARGET = 0.8;       // car charges from the grid overnight, both seasons
     const OFFPEAK = [0.5, 5.5];
     const gauss = (x, mu, sd) => Math.exp(-((x - mu) ** 2) / (2 * sd * sd));
 
     function simulate(cfg) {
       const n = 1440;
-      const out = { solar: [], home: [], ev: [], batt: [], soc: [], grid: [], evSoc: [], gen: [], imp: [] };
+      const out = { solar: [], home: [], ev: [], batt: [], soc: [], grid: [], evSoc: [], gen: [], imp: [], exp: [], exporting: [] };
       let soc = 0.5, evSoc = 0.35;
       for (let pass = 0; pass < 2; pass++) {
-        let gen = 0, imp = 0;
+        let gen = 0, imp = 0, exp = 0;
         if (pass === 1) evSoc = 0.35;
         for (let i = 0; i < n; i++) {
           const h = i / 60;
@@ -178,14 +182,25 @@
           const home = cfg.load * (0.32 + 1.35 * gauss(h, 7.4, 0.55) + 0.45 * gauss(h, 12.8, 0.9) + 1.9 * gauss(h, 18.3, 1.0) + 0.7 * gauss(h, 20.6, 1.0));
           const offpeak = h >= OFFPEAK[0] && h < OFFPEAK[1];
 
-          let ev = 0, batt = 0, grid = 0;
-          if (offpeak && cfg.offpeakGridCharge) {
-            // cheap overnight rate: run the house from the grid, charge the car and (in winter) the battery
-            if (cfg.offpeakGridCharge && evSoc < 0.9) ev = EV_MAX_KW;
+          const px = cfg.peakExport;
+          const exportWindow = px && h >= px.from && h < px.to && soc > px.reserve;
+
+          let ev = 0, batt = 0, grid = 0, exporting = false;
+          if (offpeak) {
+            // cheap overnight rate: run the house and charge the car from the grid; in winter, top up the battery too
+            if (evSoc < EV_OFFPEAK_TARGET) ev = EV_MAX_KW;
             if (cfg.offpeakGridCharge && soc < 0.95) batt = Math.min(3.5, (0.95 - soc) * BATT_KWH / STEP);
             const net = solar - home - ev - batt;
             if (net > 0 && soc < SOC_MAX) { const extra = Math.min(net, BATT_KW - batt, (SOC_MAX - soc) * BATT_KWH / STEP); batt += extra; }
             grid = -(solar - home - ev - batt);
+          } else if (exportWindow) {
+            // evening peak: battery covers the house and sells some stored energy to the grid
+            const need = Math.max(0, home - solar);
+            const sell = Math.min(px.kw, (soc - px.reserve) * BATT_KWH / STEP);
+            const dis = Math.min(BATT_KW, need + sell);
+            batt = -dis;
+            grid = home - solar - dis;
+            exporting = true;
           } else {
             let surplus = solar - home;
             if (surplus > 0) {
@@ -204,10 +219,11 @@
           soc = clamp(soc + batt * STEP / BATT_KWH, 0, 1);
           evSoc = clamp(evSoc + ev * STEP / EV_KWH, 0, 1);
           gen += solar * STEP;
-          if (grid > 0) imp += grid * STEP;
+          if (grid > 0) imp += grid * STEP; else exp -= grid * STEP;
           if (pass === 1) {
             out.solar.push(solar); out.home.push(home); out.ev.push(ev); out.batt.push(batt);
             out.soc.push(soc); out.grid.push(grid); out.evSoc.push(evSoc); out.gen.push(gen); out.imp.push(imp);
+            out.exp.push(exp); out.exporting.push(exporting);
           }
         }
       }
@@ -230,7 +246,7 @@
     const offsets = { solar: 0, home: 0, ev: 0, grid: 0 };
     const bars = { solar: $("#barSolar"), home: $("#barHome"), batt: $("#barBatt"), ev: $("#barEv"), grid: $("#barGrid") };
     const vals = { solar: $("#valSolar"), home: $("#valHome"), batt: $("#valBatt"), ev: $("#valEv"), grid: $("#valGrid") };
-    const gridMeter = $(".m-grid"), totGen = $("#totGen"), totImport = $("#totImport");
+    const gridMeter = $(".m-grid"), totGen = $("#totGen"), totImport = $("#totImport"), totExport = $("#totExport");
 
     const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
     const mix = (a, b, t) => { const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(lerp(v, B[i], t))).join(",")})`; };
@@ -240,9 +256,11 @@
     function storyFor(h, i, d) {
       const cfg = SEASONS[season];
       const soc = d.soc[i], ev = d.ev[i], grid = d.grid[i], batt = d.batt[i], solar = d.solar[i];
-      const offpeak = cfg.offpeakGridCharge && h >= OFFPEAK[0] && h < OFFPEAK[1];
-      if (offpeak && (ev > 0 || batt > 0.2)) return "<b>Cheap overnight rate.</b> The car charges and the battery tops up while electricity costs the least, ready for tomorrow.";
+      const offpeak = h >= OFFPEAK[0] && h < OFFPEAK[1];
+      if (offpeak && ev > 0 && batt > 0.2) return "<b>Cheap overnight rate.</b> The car charges and the battery tops up from the grid while electricity costs the least, ready for tomorrow.";
+      if (offpeak && ev > 0) return "<b>Cheap overnight rate.</b> The car charges from the grid while electricity costs the least. The battery saves itself for later.";
       if (offpeak) return "<b>Cheap overnight rate.</b> The house runs on low-cost grid electricity and the battery saves itself for the expensive hours.";
+      if (d.exporting[i]) return "<b>Peak export.</b> After a sunny day the battery has energy to spare, so it sells some to the grid at the evening peak, keeping plenty back for tonight.";
       if (soc <= SOC_MIN + 0.01 && grid > 0.15) return "<b>Battery has done its job.</b> After a long evening it’s reached its reserve, so the house draws a little from the grid until the cheap rate starts.";
       if (solar < 0.05 && batt < -0.05) {
         if (h < 12) return "<b>Before sunrise.</b> The battery is quietly running the house, so there’s nothing to buy from the grid.";
@@ -330,9 +348,11 @@
       setBar("grid", Math.abs(grid) / 7);
       vals.grid.textContent = Math.abs(grid) < 0.05 ? "0.0 kW" : (grid > 0 ? "▼ " : "▲ ") + kw(grid);
       gridMeter.classList.toggle("is-export", grid < -0.05);
+      flows.grid.classList.toggle("is-export", grid < -0.05);
       gridMeter.title = grid < -0.05 ? "Exporting to the grid" : grid > 0.05 ? "Importing from the grid" : "";
       totGen.textContent = d.gen[i].toFixed(1);
       totImport.textContent = d.imp[i].toFixed(1);
+      totExport.textContent = d.exp[i].toFixed(1);
 
       const t = fmt(minute);
       clockOut.textContent = t; sceneClock.textContent = t;
@@ -421,7 +441,7 @@
 
   /* ---------------- battery stacker ---------------- */
   (function stacker() {
-    // SigenStor BAT 10.0, per Sigenergy datasheet: 9.04 kWh total, 8.76 kWh usable
+    // Sigen Battery 10.0, per Sigenergy datasheet: 9.04 kWh total, 8.76 kWh usable
     const MOD = 9.04, USABLE = 8.76, MIN = 1, MAX = 6;
     const TYPICAL_DAY_KWH = 2700 / 365, MILES_PER_KWH = 3.3;
     let count = 2;
