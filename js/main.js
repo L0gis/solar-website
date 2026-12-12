@@ -464,16 +464,29 @@
       minus.disabled = count <= MIN;
       plus.disabled = count >= MAX;
     };
+    // Make the drawn stack match `count`, however fast the buttons are clicked.
+    const live = () => $$(".stack-mod:not(.is-leaving)", mods);
+    const sync = (animate) => {
+      let have = live();
+      if (have.length < count) {
+        // finish any removal still animating, so new modules land on top of the stack
+        $$(".stack-mod.is-leaving", mods).forEach((m) => m.remove());
+        for (let i = have.length; i < count; i++) addMod(animate);
+      }
+      have = live();
+      for (let i = have.length - 1; i >= count; i--) {
+        const m = have[i];
+        if (!animate) { m.remove(); continue; }
+        m.classList.add("is-leaving");
+        const gone = () => m.remove();
+        m.addEventListener("animationend", gone, { once: true });
+        setTimeout(gone, 500);  // in case animationend never fires
+      }
+    };
     for (let i = 0; i < count; i++) addMod(false);
     update();
-    plus.addEventListener("click", () => { if (count >= MAX) return; count++; addMod(!reduceMotion); update(); });
-    minus.addEventListener("click", () => {
-      if (count <= MIN) return; count--;
-      const last = mods.lastElementChild;
-      if (reduceMotion) last.remove();
-      else { last.classList.add("is-leaving"); last.addEventListener("animationend", () => last.remove(), { once: true }); }
-      update();
-    });
+    plus.addEventListener("click", () => { if (count >= MAX) return; count++; sync(!reduceMotion); update(); });
+    minus.addEventListener("click", () => { if (count <= MIN) return; count--; sync(!reduceMotion); update(); });
   })();
 
   /* ---------------- process line ---------------- */
